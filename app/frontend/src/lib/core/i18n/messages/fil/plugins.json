@@ -382,6 +382,7 @@
 	"plugins.testOffToast": "Makakakuha ang {name} ng mga normal na version",
 	"plugins.testFailed": "Hindi mapalitan ang mga test version",
 	"plugins.warn.import-check": "Kayang pigilan ang pag-import: kaya nitong i-hold o tanggihan ang tapos nang download",
+	"plugins.warn.gpu": "Magagamit ang iyong graphics card at makikita ang mga detalye ng computer na ito at ng mga tumatakbo rito",
 	"plugins.importCheckHold": "I-hold ang mga download kapag hindi nito masuri",
 	"plugins.importCheckHoldHelp": "Kung nakahinto ito o hindi sumagot sa loob ng 10 minuto, maghihintay ang download sa Suriin sa halip na pumasok nang hindi nasusuri.",
 	"plugins.opensOutside": "(binubuksan ang {host} sa labas ng HolyArrs)",

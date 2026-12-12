@@ -382,6 +382,7 @@
 	"plugins.testOffToast": "{name} får vanliga versioner",
 	"plugins.testFailed": "Kunde inte ändra testversioner",
 	"plugins.warn.import-check": "Kan stoppa importer: kan hålla kvar en färdig nedladdning eller avvisa den",
+	"plugins.warn.gpu": "Kan använda ditt grafikkort och se information om den här datorn och vad som körs på den",
 	"plugins.importCheckHold": "Håll kvar nedladdningar när den inte kan kontrollera dem",
 	"plugins.importCheckHoldHelp": "Om den är stoppad eller inte svarar inom 10 minuter väntar nedladdningen i Granska i stället för att komma in okontrollerad.",
 	"plugins.opensOutside": "(öppnar {host} utanför HolyArrs)",

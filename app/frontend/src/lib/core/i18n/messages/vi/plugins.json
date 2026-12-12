@@ -382,6 +382,7 @@
 	"plugins.testOffToast": "{name} sẽ nhận bản thường",
 	"plugins.testFailed": "Không đổi được bản thử nghiệm",
 	"plugins.warn.import-check": "Có thể chặn việc nhập: có thể giữ lại hoặc từ chối bản tải đã xong",
+	"plugins.warn.gpu": "Có thể dùng card đồ họa và xem thông tin về máy tính này cùng những gì đang chạy trên đó",
 	"plugins.importCheckHold": "Giữ lại bản tải khi không kiểm tra được",
 	"plugins.importCheckHoldHelp": "Nếu plugin đang dừng hoặc không trả lời trong 10 phút, bản tải sẽ chờ ở Xem lại thay vì vào mà không kiểm tra.",
 	"plugins.opensOutside": "(mở {host} bên ngoài HolyArrs)",

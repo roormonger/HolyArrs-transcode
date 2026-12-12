@@ -382,6 +382,7 @@
 	"plugins.testOffToast": "{name} bude dostávat běžné verze",
 	"plugins.testFailed": "Testovací verze nejde změnit",
 	"plugins.warn.import-check": "Může zastavit importy: může dokončené stahování podržet nebo odmítnout",
+	"plugins.warn.gpu": "Může používat vaši grafickou kartu a zobrazit podrobnosti o tomto počítači a o tom, co na něm běží",
 	"plugins.importCheckHold": "Podržet stahování, když je nemůže zkontrolovat",
 	"plugins.importCheckHoldHelp": "Pokud je zastavený nebo neodpoví do 10 minut, stahování čeká v sekci Zkontrolovat, místo aby prošlo bez kontroly.",
 	"plugins.opensOutside": "(otevře {host} mimo HolyArrs)",

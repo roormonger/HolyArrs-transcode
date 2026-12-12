@@ -382,6 +382,7 @@
 	"plugins.testOffToast": "{name} će primati uobičajene verzije",
 	"plugins.testFailed": "Nije moguće promijeniti probne verzije",
 	"plugins.warn.import-check": "Može zaustaviti uvoze: može zadržati dovršeno preuzimanje ili ga odbiti",
+	"plugins.warn.gpu": "Može koristiti vašu grafičku karticu i vidjeti pojedinosti o ovom računalu i onome što se na njemu izvodi",
 	"plugins.importCheckHold": "Zadrži preuzimanja kad ih ne može provjeriti",
 	"plugins.importCheckHoldHelp": "Ako je zaustavljen ili ne odgovori u 10 minuta, preuzimanje čeka u Pregledu umjesto da uđe neprovjereno.",
 	"plugins.opensOutside": "(otvara {host} izvan HolyArrs)",

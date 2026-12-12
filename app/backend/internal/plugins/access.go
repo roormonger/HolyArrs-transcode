@@ -11,6 +11,8 @@ import (
 	"sort"
 	"strings"
 	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 )
 
 // Access approval refusals.
@@ -485,6 +487,7 @@ func (e *Engine) startAccess(id string, env []string) (StartAccess, error) {
 		return StartAccess{}, err
 	}
 	acc.Folders = folders
+	acc.GPU = accounts.PluginScopesCover(e.GrantedScopes(id), "system.gpu")
 	acc.Events = eventsFor(m, a)
 	acc.Env = append(acc.Env, folderEnv(folders)...)
 	var hosts []string

@@ -71,7 +71,8 @@
   }
  ],
  "new": [
-  "network.forward"
+  "network.forward",
+  "system.gpu"
  ],
  "routes": {
   "DELETE /api/v1/asks/{id}": "requests.change",

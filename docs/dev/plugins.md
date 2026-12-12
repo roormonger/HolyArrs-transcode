@@ -260,6 +260,18 @@ The memory, processor and process caps need cgroups v2 and a cgroup HolyArrs may
 
 Stopping: HolyArrs sends the plugin's process group SIGTERM and waits up to 5 seconds, so it can finish writing its files and exit. Anything still running after that is killed with SIGKILL, along with everything it started. Handle SIGTERM in your plugin.
 
+### Graphics card
+
+A plugin that asks for the `system.gpu` action can use the graphics card once the owner approves it. The sandbox then also lets it:
+
+- open `/dev/nvidia*` and `/dev/dri`;
+- read and run files in the system library folders (`/lib`, `/lib64`, `/usr/lib`, `/usr/lib64`), so a driver and a dynamically linked program load;
+- read `/proc` and the hardware folders under `/sys` that drivers look at.
+
+This reaches well beyond the normal sandbox, so ask for it only when the plugin needs the card.
+
+In Docker the normal image has no system libraries. Build the GPU image with `docker build --target gpu -f deploy/Dockerfile .` and start it with NVIDIA's container toolkit (`--gpus all` or `--runtime=nvidia`).
+
 ## Developer mode
 
 Developer mode lets you run a plugin you're building on your own server, without publishing or signing it.

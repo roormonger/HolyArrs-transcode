@@ -31,7 +31,7 @@ func scopeWarning(scope string) string {
 		return "artwork"
 	case scope == "alerts.webhooks.send":
 		return "notify"
-	case scope == "sources.import-check":
+	case scope == "sources.import-check" || scope == "sources.import-replace":
 		// It can stop an import: "pass" lets a download in, "reject" turns it down.
 		return "import-check"
 	case scope == "sources.metadata":

@@ -39,7 +39,6 @@ jobs:
         with:
           context: .
           file: deploy/Dockerfile
-          target: gpu
           platforms: linux/amd64
           build-args: VERSION=${{ steps.meta.outputs.version }}
           push: true

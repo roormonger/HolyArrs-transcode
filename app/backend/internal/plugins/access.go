@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -459,6 +460,18 @@ func selfAddr(env []string) string {
 	return ""
 }
 
+// envGPU turns graphics card access for plugins on. It is off unless whoever
+// runs HolyArrs sets it: the access widens the sandbox.
+const envGPU = "HOLYARRS_PLUGIN_GPU"
+
+func gpuOn() bool {
+	switch strings.ToLower(strings.TrimSpace(os.Getenv(envGPU))) {
+	case "1", "true", "yes", "on":
+		return true
+	}
+	return false
+}
+
 // startAccess checks the approval and opens what one start of id gets: its
 // proxy registration and its folders. Called with e.mu held.
 func (e *Engine) startAccess(id string, env []string) (StartAccess, error) {
@@ -487,7 +500,11 @@ func (e *Engine) startAccess(id string, env []string) (StartAccess, error) {
 		return StartAccess{}, err
 	}
 	acc.Folders = folders
-	acc.GPU = accounts.PluginScopesCover(e.GrantedScopes(id), "system.gpu")
+	if accounts.PluginScopesCover(e.GrantedScopes(id), "system.gpu") {
+		if acc.GPU = gpuOn(); !acc.GPU {
+			log.Printf("plugins: %s is approved for the graphics card, which is off: set %s=true to allow it", id, envGPU)
+		}
+	}
 	acc.Events = eventsFor(m, a)
 	acc.Env = append(acc.Env, folderEnv(folders)...)
 	var hosts []string

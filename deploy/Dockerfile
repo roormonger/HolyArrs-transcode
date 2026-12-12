@@ -1,3 +1,23 @@
+# Libraries for the graphics card: NVIDIA's container toolkit mounts the
+# driver libraries from the host at start, and they are built against glibc,
+# as is a plugin's encoder. HolyArrs itself loads none of them. amd64 only;
+# the other targets get an empty folder.
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS libs-amd64
+RUN set -eu; \
+    lib=/usr/lib/x86_64-linux-gnu; \
+    mkdir -p /out$lib /out/usr/lib64; \
+    for f in libc.so.6 libm.so.6 libmvec.so.1 libdl.so.2 libpthread.so.0 librt.so.1 libgcc_s.so.1 libstdc++.so.6; do cp -L $lib/$f /out$lib/; done; \
+    cp -L $lib/ld-linux-x86-64.so.2 /out/usr/lib64/; \
+    ln -s usr/lib /out/lib; \
+    ln -s usr/lib64 /out/lib64
+
+FROM --platform=$BUILDPLATFORM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS libs-none
+RUN mkdir /out
+
+FROM libs-none AS libs-arm64
+FROM libs-none AS libs-arm
+FROM libs-${TARGETARCH} AS gpu-libs
+
 # Web stage: builds the app's pages from this commit's source and lockfile,
 # so an image from any commit always shows that commit's pages. It runs on
 # the build machine for every target; Node never reaches the final image.
@@ -50,10 +70,11 @@ RUN set -eu; \
 # itself leaves it 755 with some BuildKit versions.
 RUN mkdir -p /out/config /out/rootfs/tmp && chown 1000:1000 /out/config && chmod 1777 /out/rootfs/tmp
 
-# Final stage: an empty image with only HolyArrs, CA certificates and the
-# licences. No shell and no system tools: HolyArrs is one static Go program
-# with its own time zone database, RAR/7z/zip reader and healthcheck.
-FROM scratch AS app
+# Final stage: an empty image with only HolyArrs, CA certificates, the
+# licences and the graphics card libraries. No shell and no system tools:
+# HolyArrs is one static Go program with its own time zone database,
+# RAR/7z/zip reader and healthcheck.
+FROM scratch
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="HolyArrs" \
       org.opencontainers.image.source="https://github.com/HolyArrs/HolyArrs" \
@@ -64,6 +85,7 @@ COPY --from=build /out/holyarrs /holyarrs
 COPY --from=build /out/rootfs/ /
 COPY --from=build --chown=1000:1000 /out/config /config
 COPY LICENSE /LICENSE
+COPY --from=gpu-libs /out/ /
 # No GOMEMLIMIT here: the program aims at 384 MiB by itself, and on a small
 # machine or a container limited to about 2.5 GiB or less it turns on its
 # low-memory mode and aims lower (a quarter of the memory, 192-384 MiB; see
@@ -84,23 +106,3 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 CMD ["/h
 ENTRYPOINT ["/holyarrs"]
 # No -addr here, so HOLYARRS_ADDR or HOLYARRS_PORT can move the port (default 6262).
 CMD ["-config", "/config"]
-
-# The GPU image: "docker build --target gpu". NVIDIA's container toolkit
-# mounts the driver libraries from the host at start; they are built against
-# glibc, so this image adds the few system libraries they and a plugin's
-# encoder load. amd64 only.
-FROM debian:trixie-slim AS gpu-libs
-RUN set -eu; \
-    lib=/usr/lib/x86_64-linux-gnu; \
-    mkdir -p /out$lib /out/usr/lib64; \
-    for f in libc.so.6 libm.so.6 libmvec.so.1 libdl.so.2 libpthread.so.0 librt.so.1 libgcc_s.so.1 libstdc++.so.6; do cp -L $lib/$f /out$lib/; done; \
-    cp -L $lib/ld-linux-x86-64.so.2 /out/usr/lib64/; \
-    ln -s usr/lib /out/lib; \
-    ln -s usr/lib64 /out/lib64
-
-FROM app AS gpu
-COPY --from=gpu-libs /out/ /
-ENV NVIDIA_VISIBLE_DEVICES=all NVIDIA_DRIVER_CAPABILITIES=compute,video,utility
-
-# A build with no --target gives the plain image.
-FROM app

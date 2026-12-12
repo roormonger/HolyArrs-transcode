@@ -33,6 +33,12 @@ func TestLinuxSandboxGPU(t *testing.T) {
 		}
 		return p.Wait()
 	}
+	if err := run(true, "listen"); err != nil {
+		t.Errorf("with the GPU, listen: %v", err)
+	}
+	if err := run(false, "listen"); err == nil {
+		t.Error("without the GPU, listen worked")
+	}
 	for _, c := range []struct {
 		op, dir string
 		ok      bool

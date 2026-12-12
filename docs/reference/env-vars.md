@@ -20,6 +20,7 @@ Every variable the HolyArrs container reads. Most installs set only `PUID`, `PGI
 | `HOLYARRS_URL_BASE` | Serve HolyArrs under a path behind a reverse proxy. `/` ignores a path saved in Settings. | none | `/holyarrs` |
 | `HOLYARRS_ALLOWED_HOSTS` | Extra host names people use to reach HolyArrs, comma separated. | IPs and `localhost` | `holyarrs.example.com` |
 | `HOLYARRS_TRUSTED_PROXIES` | Your reverse proxy's address or network, comma separated. Needed for real client addresses. | none | `172.18.0.0/16` |
+| `HOLYARRS_PLUGIN_GPU` | `true` lets a plugin you approved use the graphics card. This widens that plugin's sandbox: it can also accept network connections. With NVIDIA, also set up its container toolkit. | off | `true` |
 | `HOLYARRS_UPDATE_CHECK` | `off` starts with **Tell me about new versions** off: no update request at all. For installs updated by Watchtower or similar. Changing the switch later wins. | on | `off` |
 | `HOLYARRS_MASTER_KEY_FILE` | Read the vault's master key from its own file. The `PUID` user must be able to read it. | `/config/holyarrs.key` | `/keys/holyarrs.key` |
 

@@ -15,7 +15,7 @@
 // Filesystem (Landlock): the plugin may read and write its data folder, read
 // and execute its run copy, and read /etc/ssl/certs, /etc/resolv.conf,
 // /etc/hosts, /dev/null and /dev/urandom. A plugin the owner let use the GPU
-// also gets what gpu_linux.go lists. Every other path is denied. When
+// also gets what gpu_linux.go lists and may listen. Every other path is denied. When
 // Landlock is missing, starting fails closed with ErrNoLandlock. The owner
 // can allow one signed-list plugin to start without it on the Plugins page
 // (Spec.AllowNoFileLock); the other limits stay on and the log says so.
@@ -377,7 +377,7 @@ func sandboxExec(cfg helperConfig, program string, args []string) error {
 	for _, f := range cfg.Folders {
 		unix.Close(f.FD)
 	}
-	listener, err := installFilter(cfg.Net)
+	listener, err := installFilter(cfg.Net, cfg.GPU != nil)
 	if err != nil && !cfg.NetBestEffort {
 		return err
 	}

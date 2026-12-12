@@ -262,15 +262,16 @@ Stopping: HolyArrs sends the plugin's process group SIGTERM and waits up to 5 se
 
 ### Graphics card
 
-A plugin that asks for the `system.gpu` action can use the graphics card once the owner approves it. The sandbox then also lets it:
+A plugin that asks for the `system.gpu` action can use the graphics card once the owner approves it and HolyArrs runs with `HOLYARRS_PLUGIN_GPU=true`. Without that setting the plugin starts without the card, and the log says so. With it, the sandbox also lets the plugin:
 
 - open `/dev/nvidia*` and `/dev/dri`;
 - read and run files in the system library folders (`/lib`, `/lib64`, `/usr/lib`, `/usr/lib64`), so a driver and a dynamically linked program load;
-- read `/proc` and the hardware folders under `/sys` that drivers look at.
+- read `/proc` and the hardware folders under `/sys` that drivers look at;
+- call `listen()`, which NVIDIA's library needs on a local socket as it starts. The filter cannot tell socket kinds apart, so such a plugin can also accept network connections.
 
 This reaches well beyond the normal sandbox, so ask for it only when the plugin needs the card.
 
-In Docker the normal image has no system libraries. Build the GPU image with `docker build --target gpu -f deploy/Dockerfile .` and start it with NVIDIA's container toolkit (`--gpus all` or `--runtime=nvidia`).
+In Docker, also start HolyArrs with NVIDIA's container toolkit (`--gpus all`, or `runtime: nvidia`) and set `NVIDIA_VISIBLE_DEVICES=all` and `NVIDIA_DRIVER_CAPABILITIES=compute,video,utility`. The amd64 image carries the system libraries the driver loads; the ARM images do not.
 
 ## Developer mode
 

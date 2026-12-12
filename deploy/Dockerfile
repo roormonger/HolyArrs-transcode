@@ -93,7 +93,7 @@ FROM debian:trixie-slim AS gpu-libs
 RUN set -eu; \
     lib=/usr/lib/x86_64-linux-gnu; \
     mkdir -p /out$lib /out/usr/lib64; \
-    for f in libc.so.6 libm.so.6 libdl.so.2 libpthread.so.0 librt.so.1 libgcc_s.so.1 libstdc++.so.6; do cp -L $lib/$f /out$lib/; done; \
+    for f in libc.so.6 libm.so.6 libmvec.so.1 libdl.so.2 libpthread.so.0 librt.so.1 libgcc_s.so.1 libstdc++.so.6; do cp -L $lib/$f /out$lib/; done; \
     cp -L $lib/ld-linux-x86-64.so.2 /out/usr/lib64/; \
     ln -s usr/lib /out/lib; \
     ln -s usr/lib64 /out/lib64

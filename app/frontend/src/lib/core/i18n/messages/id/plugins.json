@@ -382,6 +382,7 @@
 	"plugins.testOffToast": "{name} akan mendapat versi normal",
 	"plugins.testFailed": "Tidak bisa mengubah versi uji",
 	"plugins.warn.import-check": "Bisa menghentikan impor: bisa menahan unduhan yang selesai atau menolaknya",
+	"plugins.warn.gpu": "Dapat memakai kartu grafis Anda dan melihat rincian komputer ini serta apa yang berjalan di dalamnya",
 	"plugins.importCheckHold": "Tahan unduhan saat tidak bisa memeriksanya",
 	"plugins.importCheckHoldHelp": "Jika plugin berhenti atau tidak menjawab dalam 10 menit, unduhan menunggu di Tinjau alih-alih masuk tanpa diperiksa.",
 	"plugins.opensOutside": "(membuka {host} di luar HolyArrs)",

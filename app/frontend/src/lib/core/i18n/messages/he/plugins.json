@@ -382,6 +382,7 @@
 	"plugins.testOffToast": "{name} יקבל גרסאות רגילות",
 	"plugins.testFailed": "לא ניתן לשנות את גרסאות הניסוי",
 	"plugins.warn.import-check": "יכול לעצור ייבוא: יכול לעכב הורדה שהסתיימה או לדחות אותה",
+	"plugins.warn.gpu": "יכול להשתמש בכרטיס המסך ולראות פרטים על המחשב הזה ועל מה שפועל בו",
 	"plugins.importCheckHold": "לעכב הורדות כשהוא לא יכול לבדוק אותן",
 	"plugins.importCheckHoldHelp": "אם הוא מושבת או לא עונה תוך 10 דקות, ההורדה ממתינה ב„בדיקה” במקום להיכנס בלי בדיקה.",
 	"plugins.opensOutside": "(פותח את {host} מחוץ ל-HolyArrs)",

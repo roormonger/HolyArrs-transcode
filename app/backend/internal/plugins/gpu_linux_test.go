@@ -17,8 +17,8 @@ func TestLinuxSandboxGPU(t *testing.T) {
 		t.Skip("kernel has no Landlock; sandbox test skipped")
 	}
 	root, data, probe := probeDirs(t)
-	paths := &gpuPaths{Devices: []string{filepath.Join(root, "dev")}, Libs: []string{filepath.Join(root, "lib")}, Info: []string{filepath.Join(root, "info")}}
-	for _, d := range []string{"dev", "lib", "info"} {
+	paths := &gpuPaths{Devices: []string{filepath.Join(root, "dev")}, Libs: []string{filepath.Join(root, "lib")}, Info: []string{filepath.Join(root, "info")}, Proc: []string{filepath.Join(root, "proc")}}
+	for _, d := range []string{"dev", "lib", "info", "proc"} {
 		if err := os.MkdirAll(filepath.Join(root, d), 0o700); err != nil {
 			t.Fatal(err)
 		}
@@ -33,6 +33,9 @@ func TestLinuxSandboxGPU(t *testing.T) {
 		}
 		return p.Wait()
 	}
+	if err := run(true, "write", filepath.Join(root, "proc", "new")); err == nil {
+		t.Error("with the GPU, a file was made in the process folder")
+	}
 	if err := run(true, "listen"); err != nil {
 		t.Errorf("with the GPU, listen: %v", err)
 	}
@@ -45,6 +48,7 @@ func TestLinuxSandboxGPU(t *testing.T) {
 	}{
 		{"write", "dev", true}, {"read", "lib", true}, {"read", "info", true},
 		{"write", "lib", false}, {"write", "info", false},
+		{"write", "proc", true},
 	} {
 		if err := run(true, c.op, filepath.Join(root, c.dir, "f")); (err == nil) != c.ok {
 			t.Errorf("with the GPU, %s %s: err %v", c.op, c.dir, err)
@@ -85,5 +89,22 @@ func TestLinuxSandboxGPUDynamicProgram(t *testing.T) {
 	}
 	if err := run(false); err == nil {
 		t.Error("a dynamic program started without the GPU grant")
+	}
+}
+
+// NVIDIA's library names its threads as it starts.
+func TestLinuxSandboxGPUThreadName(t *testing.T) {
+	if landlockABI() < 1 {
+		t.Skip("kernel has no Landlock; sandbox test skipped")
+	}
+	_, data, probe := probeDirs(t)
+	for _, gpu := range []bool{true, false} {
+		p, err := (ExecRunner{Sandbox: LinuxSandbox{}}).Start(context.Background(), Spec{Program: probe, Args: []string{"write", "/proc/self/comm"}, DataDir: data, GPU: gpu})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := p.Wait(); (err == nil) != gpu {
+			t.Errorf("GPU %t: writing a thread name: %v", gpu, err)
+		}
 	}
 }
